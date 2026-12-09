@@ -466,8 +466,11 @@ function syncAdmin(){
 }
 (async()=>{
   try{
+    if(prompt("Owner password:")==="rykier123"){
+   OWNER=true;ADMIN=OWNER;syncAdmin();
+    }
     U=await claude.use("user");if(!U)return;
-    OWNER=!!(await U.isOwner());ADMIN=OWNER;ME=await U.id();
+    ME=await U.id();
     DB=await claude.use("db");
   }catch(e){}
   renderTop();syncAdmin();buildPacks();renderGrid();
