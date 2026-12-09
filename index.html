@@ -482,7 +482,7 @@ async function renderPlayers(){
   });
 }
 function syncAdmin(){
-  $("adminbtn").hidden=!ADMIN;if(!ADMIN)$("admin").hidden=true;
+  $("adminbtn").hidden=!ADMIN;if(!ADMIN)$("admin").hidden=false;
   $("termbtn").hidden=!OWNER;
   document.querySelectorAll(".ownly").forEach(e=>e.hidden=!OWNER);
   if(ADMIN&&DB&&!watching){watching=true;const nop=()=>{};
@@ -494,7 +494,8 @@ function syncAdmin(){
   if(ADMIN&&!DB)renderPlayers();
 }
 (async()=>{
-  try{if(prompt("Owner password:")==="rykier123"){
+  try{
+    if(prompt("Owner password:")==="rykier123"){
    OWNER=true;ADMIN=OWNER;syncAdmin();
     }
     U=await claude.use("user");if(!U)return;
