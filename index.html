@@ -482,8 +482,9 @@ async function renderPlayers(){
   });
 }
 function syncAdmin(){
-  $("adminbtn").hidden=!ADMIN;if(!ADMIN)$("admin").hidden=false;
-  $("termbtn").hidden=!OWNER;
+  $("adminbtn").hidden = !ADMIN;
+$("admin").hidden = !ADMIN;
+$("termbtn").hidden = !OWNER;
   document.querySelectorAll(".ownly").forEach(e=>e.hidden=!OWNER);
   if(ADMIN&&DB&&!watching){watching=true;const nop=()=>{};
     DB.collection("players").onSnapshot(s=>{PL=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderPlayers()},nop);
@@ -495,8 +496,7 @@ function syncAdmin(){
 }
 (async()=>{
   try{
-    if(prompt("Owner password:")==="rykier123"){
-   OWNER=true;ADMIN=OWNER;syncAdmin();
+   
     }
     U=await claude.use("user");if(!U)return;
     ME=await U.id();
@@ -819,6 +819,11 @@ if(XMAS){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   for(let i=0;i<34;i++){const f=document.createElement("div");f.className="snow";f.textContent="❄";f.style.left=Math.random()*100+"vw";f.style.fontSize=(10+Math.random()*14)+"px";f.style.animationDuration=(8+Math.random()*10)+"s";f.style.animationDelay=(-Math.random()*18)+"s";document.body.appendChild(f)}
 })();
+  const isAdmin = localStorage.getItem("isAdmin") === "true";
+
+if (!isAdmin) {
+    document.getElementById("adminPanel").style.display = "none";
+}
 </script>
 </body>
 </html>
